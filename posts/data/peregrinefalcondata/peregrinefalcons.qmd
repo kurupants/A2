@@ -1,0 +1,108 @@
+---
+title: "map"
+---
+
+```{r}
+library(tidyverse) # Maps using ggplot() + geom_sf()
+library(ggformula) # Maps using gf_sf()
+library(tmap) # Thematic Maps, static and interactive
+library(tmaptools)
+library(tmap.mapgl)
+library(sfheaders)
+library(sf)
+library(ggformula) # Maps using gf_sf()
+library(tmap) # Thematic Maps, static and interactive
+library(tmaptools)
+library(tmap.mapgl)
+library(sfheaders) # Handcrafted Map data
+```
+
+Plotting Migration data for peregrine falcon Migration Research + graph inferences
+
+```{r}
+lines <- st_read("C:/Users/wick2/OneDrive/Documents/aravind r/A2/peregrine-falcon/lines.shp")
+points <- st_read("C:/Users/wick2/OneDrive/Documents/aravind r/A2/peregrine-falcon/points.shp")
+
+```
+
+```{r}
+ggplot() +
+  geom_sf(data = lines, fill = "gold", color = "grey", 
+          linewidth = 0.025) +   
+  geom_sf(data = points, color = 'red', linewidth = 0.5) 
+
+```
+
+How do different birds within the perigreen falcon migrate?
+
+```{r}
+ggplot() +
+  geom_sf(data = lines,aes(color = name),  
+          linewidth = 1) 
+
+```
+All three falcons follow a general north-to-south migration pattern through central North America.The clustering of points suggests that there are multiple stopover sites where falcons remained stationary for extended periods.
+Peregrine #5 shows the longest and most extensive migration, traveling the farthest south.
+Peregrine #1  has a much shorter route, primarily clustered in the northern portion around
+Peregrine #4 shows an intermediate pattern with looping behaviour, this suggests that the bird was flying within a relatively small area rather than continuing its southward migration. This could mean it was:
+There were favourable hunting grounds
+Energy conservation
+It was waiting for favorable migration conditions
+
+World map:
+
+```{r}
+ggplot() +
+  geom_sf(data = World, fill = "grey90", color = "black") +
+  geom_sf(data = lines, color = "gold", linewidth = 0.5) +
+  geom_sf(data = points, color = "red", size = 0.5) +
+  coord_sf() +
+  labs(title = "Peregrine Falcon Migration (1973–75)",
+       subtitle = "Bill Cochran Study | Source: Movebank") +
+  theme_minimal()
+
+```
+
+```{r}
+library(ggplot2)
+library(sf)
+library(dplyr)
+
+
+# Create the map
+ggplot() +
+  geom_sf(data = World, fill = "grey90", color = "black") +
+  geom_sf(data = lines, color = "gold", linewidth = 0.5) +
+  geom_sf(data = points, color = "red", size = 0.5) +
+  coord_sf(xlim = c(-170, -50), ylim = c(10, 85), expand = FALSE) +
+  labs(
+    title = "Peregrine Falcon Migration (1973–75)",
+    subtitle = "Bill Cochran Study | Source: Movebank",
+    caption = "Filtered view: USA, Canada, and Mexico"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(size = 10),
+    plot.caption = element_text(size = 8)
+  )
+
+```
+This shows us that all migration occurs within the central United States.
+The migration corridor appears to avoid both coasts, staying inland
+
+
+Only plotted points(resting locations) and not lines (movement) as there is no timestamp for it. 
+1973:
+Only one falcon rested, concentrated in a small area in the central United States.
+Assumption: It completed it’s migration.
+1974:
+No falcons rested?? Or no falcons tracked?
+
+1975:
+
+ Both birds show multiple rest stops along the migration corridor, indicating staged migration strategy.
+We can assume that bird 1 has completed its migration in 1973 itself.
+
+ The spacing between points suggest that falcons migrate in stages rather than continuously
+

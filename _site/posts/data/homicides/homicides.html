@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>homicides – A2</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-dfb324f25d9b1687192fa8be62ac8f9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../../../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+
+<script src="../../../site_libs/tabwid-1.1.3/tabwid.js"></script>
+
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">A2</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">homicides</h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.2
+✔ ggplot2   4.0.0     ✔ tibble    3.3.0
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.1.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mosaic) <span class="co"># Our all-in-one package</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Registered S3 method overwritten by 'mosaic':
+  method                           from   
+  fortify.SpatialPolygonsDataFrame ggplot2
+
+The 'mosaic' package masks several functions from core packages in order to add 
+additional features.  The original behavior of these functions should not be affected by this.
+
+Attaching package: 'mosaic'
+
+The following object is masked from 'package:Matrix':
+
+    mean
+
+The following objects are masked from 'package:dplyr':
+
+    count, do, tally
+
+The following object is masked from 'package:purrr':
+
+    cross
+
+The following object is masked from 'package:ggplot2':
+
+    stat
+
+The following objects are masked from 'package:stats':
+
+    binom.test, cor, cor.test, cov, fivenum, IQR, median, prop.test,
+    quantile, sd, t.test, var
+
+The following objects are masked from 'package:base':
+
+    max, mean, min, prod, range, sample, sum</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr) <span class="co"># Looking at data</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'skimr'
+
+The following object is masked from 'package:mosaic':
+
+    n_missing</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(visdat) <span class="co"># Mapping missing data</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naniar) <span class="co"># Missing data visualization and munging</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'naniar'
+
+The following object is masked from 'package:skimr':
+
+    n_complete</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor) <span class="co"># Clean the data</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'janitor'
+
+The following objects are masked from 'package:stats':
+
+    chisq.test, fisher.test</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable) <span class="co"># Printing Tables for our data</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'tinytable'
+
+The following object is masked from 'package:ggplot2':
+
+    theme_void</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"homicides15_tbl_df"</span>, <span class="at">package =</span> <span class="st">"crimedatasets"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(homicides15_tbl_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,922
+Columns: 15
+$ uid               &lt;int&gt; 2872478, 2873990, 2874041, 2874296, 2874356, 2875361…
+$ city_name         &lt;chr&gt; "Chicago", "Chicago", "Chicago", "Chicago", "Chicago…
+$ offense_code      &lt;chr&gt; "09A", "09A", "09A", "09A", "09A", "09A", "09A", "09…
+$ offense_type      &lt;chr&gt; "murder and nonnegligent manslaughter", "murder and …
+$ date_single       &lt;dttm&gt; 2015-01-03 05:50:00, 2015-01-05 22:11:00, 2015-01-0…
+$ address           &lt;chr&gt; "050XX W SUPERIOR ST", "035XX W 77TH PL", "093XX S B…
+$ longitude         &lt;dbl&gt; -87.75148, -87.71038, -87.60748, -87.57023, -87.5702…
+$ latitude          &lt;dbl&gt; 41.89401, 41.75242, 41.72355, 41.75168, 41.75168, 41…
+$ location_type     &lt;chr&gt; "street", "residence", "street", "street", "street",…
+$ location_category &lt;chr&gt; "street", "residence", "street", "street", "street",…
+$ fips_state        &lt;int&gt; 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, …
+$ fips_county       &lt;chr&gt; "031", "031", "031", "031", "031", "031", "031", "03…
+$ tract             &lt;chr&gt; "251600", "700100", "490400", "460500", "460500", "8…
+$ block_group       &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 3, 2, 1, 1, 1, 1, 2, 3, 2, 2…
+$ block             &lt;int&gt; 1002, 1044, 1023, 1003, 1003, 1016, 1018, 1001, 3000…</code></pre>
+</div>
+</div>
+<p>Exploratory data analysis of the homicides dataset</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(homicides15_tbl_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1922   15</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>base<span class="sc">::</span><span class="fu">names</span>(homicides15_tbl_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "uid"               "city_name"         "offense_code"     
+ [4] "offense_type"      "date_single"       "address"          
+ [7] "longitude"         "latitude"          "location_type"    
+[10] "location_category" "fips_state"        "fips_county"      
+[13] "tract"             "block_group"       "block"            </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">glimpse</span>(homicides15_tbl_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,922
+Columns: 15
+$ uid               &lt;int&gt; 2872478, 2873990, 2874041, 2874296, 2874356, 2875361…
+$ city_name         &lt;chr&gt; "Chicago", "Chicago", "Chicago", "Chicago", "Chicago…
+$ offense_code      &lt;chr&gt; "09A", "09A", "09A", "09A", "09A", "09A", "09A", "09…
+$ offense_type      &lt;chr&gt; "murder and nonnegligent manslaughter", "murder and …
+$ date_single       &lt;dttm&gt; 2015-01-03 05:50:00, 2015-01-05 22:11:00, 2015-01-0…
+$ address           &lt;chr&gt; "050XX W SUPERIOR ST", "035XX W 77TH PL", "093XX S B…
+$ longitude         &lt;dbl&gt; -87.75148, -87.71038, -87.60748, -87.57023, -87.5702…
+$ latitude          &lt;dbl&gt; 41.89401, 41.75242, 41.72355, 41.75168, 41.75168, 41…
+$ location_type     &lt;chr&gt; "street", "residence", "street", "street", "street",…
+$ location_category &lt;chr&gt; "street", "residence", "street", "street", "street",…
+$ fips_state        &lt;int&gt; 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, …
+$ fips_county       &lt;chr&gt; "031", "031", "031", "031", "031", "031", "031", "03…
+$ tract             &lt;chr&gt; "251600", "700100", "490400", "460500", "460500", "8…
+$ block_group       &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 3, 2, 1, 1, 1, 1, 2, 3, 2, 2…
+$ block             &lt;int&gt; 1002, 1044, 1023, 1003, 1003, 1016, 1018, 1001, 3000…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="ot">&lt;-</span> homicides15_tbl_df <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>(<span class="at">case =</span> <span class="st">"snake"</span>) <span class="co"># clean names</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>homicides_modified</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1,922 × 15
+       uid city_name offense_code offense_type       date_single         address
+     &lt;int&gt; &lt;chr&gt;     &lt;chr&gt;        &lt;chr&gt;              &lt;dttm&gt;              &lt;chr&gt;  
+ 1 2872478 Chicago   09A          murder and nonneg… 2015-01-03 05:50:00 050XX …
+ 2 2873990 Chicago   09A          murder and nonneg… 2015-01-05 22:11:00 035XX …
+ 3 2874041 Chicago   09A          murder and nonneg… 2015-01-06 00:49:00 093XX …
+ 4 2874296 Chicago   09A          murder and nonneg… 2015-01-06 15:38:00 022XX …
+ 5 2874356 Chicago   09A          murder and nonneg… 2015-01-06 17:53:00 022XX …
+ 6 2875361 Chicago   09A          murder and nonneg… 2015-01-08 21:30:00 012XX …
+ 7 2875743 Chicago   09A          murder and nonneg… 2015-01-09 16:20:00 011XX …
+ 8 2876002 Chicago   09A          murder and nonneg… 2015-01-10 00:25:00 000XX …
+ 9 2878279 Chicago   09A          murder and nonneg… 2015-01-13 17:40:00 042XX …
+10 2878439 Chicago   09A          murder and nonneg… 2015-01-13 22:10:00 039XX …
+# ℹ 1,912 more rows
+# ℹ 9 more variables: longitude &lt;dbl&gt;, latitude &lt;dbl&gt;, location_type &lt;chr&gt;,
+#   location_category &lt;chr&gt;, fips_state &lt;int&gt;, fips_county &lt;chr&gt;, tract &lt;chr&gt;,
+#   block_group &lt;int&gt;, block &lt;int&gt;</code></pre>
+</div>
+</div>
+<p>checking for missing data</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>visdat<span class="sc">::</span><span class="fu">vis_miss</span>(homicides_modified)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>visdat<span class="sc">::</span><span class="fu">vis_dat</span>(homicides_modified, <span class="at">sort_type =</span> <span class="cn">TRUE</span>, <span class="at">palette =</span> <span class="st">"cb_safe"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="ot">&lt;-</span> homicides15_tbl_df <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  naniar<span class="sc">::</span><span class="fu">replace_with_na_all</span>(<span class="at">condition =</span> <span class="sc">~</span> .x <span class="sc">%in%</span> common_na_numbers) <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">replace_with_na_all</span>(<span class="at">condition =</span> <span class="sc">~</span> .x <span class="sc">%in%</span> common_na_strings)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(homicides_modified)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,922
+Columns: 15
+$ uid               &lt;int&gt; 2872478, 2873990, 2874041, 2874296, 2874356, 2875361…
+$ city_name         &lt;chr&gt; "Chicago", "Chicago", "Chicago", "Chicago", "Chicago…
+$ offense_code      &lt;chr&gt; "09A", "09A", "09A", "09A", "09A", "09A", "09A", "09…
+$ offense_type      &lt;chr&gt; "murder and nonnegligent manslaughter", "murder and …
+$ date_single       &lt;dttm&gt; 2015-01-03 05:50:00, 2015-01-05 22:11:00, 2015-01-0…
+$ address           &lt;chr&gt; "050XX W SUPERIOR ST", "035XX W 77TH PL", "093XX S B…
+$ longitude         &lt;dbl&gt; -87.75148, -87.71038, -87.60748, -87.57023, -87.5702…
+$ latitude          &lt;dbl&gt; 41.89401, 41.75242, 41.72355, 41.75168, 41.75168, 41…
+$ location_type     &lt;chr&gt; "street", "residence", "street", "street", "street",…
+$ location_category &lt;chr&gt; "street", "residence", "street", "street", "street",…
+$ fips_state        &lt;int&gt; 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, …
+$ fips_county       &lt;chr&gt; "031", "031", "031", "031", "031", "031", "031", "03…
+$ tract             &lt;chr&gt; "251600", "700100", "490400", "460500", "460500", "8…
+$ block_group       &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 3, 2, 1, 1, 1, 1, 2, 3, 2, 2…
+$ block             &lt;int&gt; 1002, 1044, 1023, 1003, 1003, 1016, 1018, 1001, 3000…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  tinytable<span class="sc">::</span><span class="fu">tt</span>(<span class="at">caption =</span> <span class="st">"Homicides Dataset (Clean)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  tinytable<span class="sc">::</span><span class="fu">theme_html</span>(<span class="at">class =</span> <span class="st">"table table-hover table-striped table-condensed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">fontsize =</span> <span class="fl">0.8</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  stats<span class="sc">::</span><span class="fu">setNames</span>(<span class="fu">c</span>(</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Row ID"</span>,</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"City"</span>,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Offense Code"</span>,</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Offense Type"</span>,</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Date/Time"</span>,</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Address"</span>,</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Longitude"</span>,</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Latitude"</span>,</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Location Type"</span>,</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Location Category"</span>,</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FIPS State"</span>,</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FIPS County"</span>,</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Tract"</span>,</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Block Group"</span>,</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Block"</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>  ))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script>
+
+      function styleCell_bw0bytnqizajgu3emmna(i, j, css_id) {
+          var table = document.getElementById("tinytable_bw0bytnqizajgu3emmna");
+          var cell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function spanCell_bw0bytnqizajgu3emmna(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_bw0bytnqizajgu3emmna");
+        const targetCell = table.querySelector(`[data-row="${i}"][data-col="${j}"]`);
+        if (!targetCell) {
+          console.warn(`Cell at (${i}, ${j}) not found.`);
+        }
+
+        // Get all cells that need to be removed
+        const cellsToRemove = [];
+        for (let r = 0; r < rowspan; r++) {
+          for (let c = 0; c < colspan; c++) {
+            if (r === 0 && c === 0) continue; // Skip the target cell
+            const cell = table.querySelector(`[data-row="${i + r}"][data-col="${j + c}"]`);
+            if (cell) {
+              cellsToRemove.push(cell);
+            }
+          }
+        }
+
+        // Remove all cells
+        cellsToRemove.forEach(cell => cell.remove());
+
+        // Set rowspan and colspan of the target cell if it exists
+        if (targetCell) {
+          targetCell.rowSpan = rowspan;
+          targetCell.colSpan = colspan;
+        }
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '10', j: 0 }, { i: '10', j: 7 }, { i: '10', j: 4 }, { i: '10', j: 2 }, { i: '10', j: 1 }, { i: '10', j: 8 }, { i: '10', j: 6 }, { i: '10', j: 13 }, { i: '10', j: 5 }, { i: '10', j: 12 }, { i: '10', j: 10 }, { i: '10', j: 11 }, { i: '10', j: 9 }, { i: '10', j: 3 }, { i: '10', j: 14 },  ], css_id: 'tinytable_css_0hers8g9vkl8ytk97kga',}, 
+          { positions: [ { i: '3', j: 0 }, { i: '3', j: 1 }, { i: '2', j: 0 }, { i: '7', j: 1 }, { i: '6', j: 0 }, { i: '5', j: 1 }, { i: '5', j: 0 }, { i: '9', j: 0 }, { i: '6', j: 4 }, { i: '7', j: 0 }, { i: '3', j: 2 }, { i: '2', j: 1 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '6', j: 1 }, { i: '9', j: 2 }, { i: '6', j: 6 }, { i: '9', j: 1 }, { i: '6', j: 5 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '2', j: 2 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '1', j: 0 }, { i: '9', j: 3 }, { i: '6', j: 7 }, { i: '4', j: 0 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '8', j: 0 }, { i: '5', j: 4 }, { i: '2', j: 8 }, { i: '7', j: 4 }, { i: '1', j: 1 }, { i: '9', j: 4 }, { i: '6', j: 8 }, { i: '4', j: 1 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '8', j: 1 }, { i: '5', j: 5 }, { i: '2', j: 9 }, { i: '7', j: 5 }, { i: '1', j: 2 }, { i: '9', j: 5 }, { i: '6', j: 9 }, { i: '4', j: 2 }, { i: '1', j: 6 }, { i: '2', j: 6 }, { i: '3', j: 6 }, { i: '8', j: 2 }, { i: '5', j: 6 }, { i: '2', j: 10 }, { i: '7', j: 6 }, { i: '1', j: 3 }, { i: '9', j: 6 }, { i: '6', j: 10 }, { i: '4', j: 3 }, { i: '1', j: 7 }, { i: '2', j: 7 }, { i: '3', j: 7 }, { i: '8', j: 3 }, { i: '5', j: 7 }, { i: '2', j: 11 }, { i: '7', j: 7 }, { i: '8', j: 7 }, { i: '9', j: 7 }, { i: '6', j: 11 }, { i: '4', j: 4 }, { i: '1', j: 8 }, { i: '9', j: 11 }, { i: '3', j: 8 }, { i: '8', j: 4 }, { i: '5', j: 8 }, { i: '2', j: 12 }, { i: '7', j: 8 }, { i: '8', j: 8 }, { i: '9', j: 8 }, { i: '6', j: 12 }, { i: '4', j: 5 }, { i: '1', j: 9 }, { i: '9', j: 12 }, { i: '3', j: 9 }, { i: '8', j: 5 }, { i: '5', j: 9 }, { i: '2', j: 13 }, { i: '7', j: 9 }, { i: '8', j: 9 }, { i: '9', j: 9 }, { i: '6', j: 13 }, { i: '4', j: 6 }, { i: '1', j: 10 }, { i: '9', j: 13 }, { i: '3', j: 10 }, { i: '8', j: 6 }, { i: '5', j: 10 }, { i: '2', j: 14 }, { i: '7', j: 10 }, { i: '8', j: 10 }, { i: '9', j: 10 }, { i: '6', j: 14 }, { i: '4', j: 7 }, { i: '1', j: 11 }, { i: '9', j: 14 }, { i: '3', j: 11 }, { i: '4', j: 11 }, { i: '5', j: 11 }, { i: '8', j: 12 }, { i: '7', j: 11 }, { i: '8', j: 11 }, { i: '4', j: 9 }, { i: '1', j: 13 }, { i: '4', j: 8 }, { i: '1', j: 12 }, { i: '4', j: 13 }, { i: '3', j: 12 }, { i: '4', j: 12 }, { i: '5', j: 12 }, { i: '8', j: 13 }, { i: '7', j: 12 }, { i: '3', j: 14 }, { i: '4', j: 10 }, { i: '1', j: 14 }, { i: '5', j: 14 }, { i: '5', j: 13 }, { i: '4', j: 14 }, { i: '3', j: 13 }, { i: '8', j: 14 }, { i: '7', j: 13 }, { i: '7', j: 14 },  ], css_id: 'tinytable_css_if5fimt394uq6zqu6cho',}, 
+          { positions: [ { i: '0', j: 0 }, { i: '0', j: 11 }, { i: '0', j: 5 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 2 }, { i: '0', j: 9 }, { i: '0', j: 1 }, { i: '0', j: 8 }, { i: '0', j: 6 }, { i: '0', j: 13 }, { i: '0', j: 12 }, { i: '0', j: 10 }, { i: '0', j: 7 }, { i: '0', j: 14 },  ], css_id: 'tinytable_css_xv2dmvgxsla97j2pvenm',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_bw0bytnqizajgu3emmna(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_0hers8g9vkl8ytk97kga, .table th.tinytable_css_0hers8g9vkl8ytk97kga { font-size: 0.8em; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_if5fimt394uq6zqu6cho, .table th.tinytable_css_if5fimt394uq6zqu6cho { font-size: 0.8em; }
+      .table td.tinytable_css_xv2dmvgxsla97j2pvenm, .table th.tinytable_css_xv2dmvgxsla97j2pvenm { font-size: 0.8em; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+    </style>
+    <div class="container">
+      <table class="table table-hover table-striped table-condensed" id="tinytable_bw0bytnqizajgu3emmna" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        </thead><caption>Homicides Dataset (Clean)</caption>
+              <tbody><tr>
+                <th scope="col" data-row="0" data-col="0">Row ID</th>
+                <th scope="col" data-row="0" data-col="1">City</th>
+                <th scope="col" data-row="0" data-col="2">Offense Code</th>
+                <th scope="col" data-row="0" data-col="3">Offense Type</th>
+                <th scope="col" data-row="0" data-col="4">Date/Time</th>
+                <th scope="col" data-row="0" data-col="5">Address</th>
+                <th scope="col" data-row="0" data-col="6">Longitude</th>
+                <th scope="col" data-row="0" data-col="7">Latitude</th>
+                <th scope="col" data-row="0" data-col="8">Location Type</th>
+                <th scope="col" data-row="0" data-col="9">Location Category</th>
+                <th scope="col" data-row="0" data-col="10">FIPS State</th>
+                <th scope="col" data-row="0" data-col="11">FIPS County</th>
+                <th scope="col" data-row="0" data-col="12">Tract</th>
+                <th scope="col" data-row="0" data-col="13">Block Group</th>
+                <th scope="col" data-row="0" data-col="14">Block</th>
+              </tr>
+        
+        
+        </tbody><tbody>
+                <tr>
+                  <td data-row="1" data-col="0">2872478</td>
+                  <td data-row="1" data-col="1">Chicago</td>
+                  <td data-row="1" data-col="2">09A</td>
+                  <td data-row="1" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="1" data-col="4">2015-01-03 05:50:00</td>
+                  <td data-row="1" data-col="5">050XX W SUPERIOR ST</td>
+                  <td data-row="1" data-col="6">-87.75148</td>
+                  <td data-row="1" data-col="7">41.89401</td>
+                  <td data-row="1" data-col="8">street</td>
+                  <td data-row="1" data-col="9">street</td>
+                  <td data-row="1" data-col="10">17</td>
+                  <td data-row="1" data-col="11">031</td>
+                  <td data-row="1" data-col="12">251600</td>
+                  <td data-row="1" data-col="13">1</td>
+                  <td data-row="1" data-col="14">1002</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="0">2873990</td>
+                  <td data-row="2" data-col="1">Chicago</td>
+                  <td data-row="2" data-col="2">09A</td>
+                  <td data-row="2" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="2" data-col="4">2015-01-05 22:11:00</td>
+                  <td data-row="2" data-col="5">035XX W 77TH PL</td>
+                  <td data-row="2" data-col="6">-87.71038</td>
+                  <td data-row="2" data-col="7">41.75242</td>
+                  <td data-row="2" data-col="8">residence</td>
+                  <td data-row="2" data-col="9">residence</td>
+                  <td data-row="2" data-col="10">17</td>
+                  <td data-row="2" data-col="11">031</td>
+                  <td data-row="2" data-col="12">700100</td>
+                  <td data-row="2" data-col="13">1</td>
+                  <td data-row="2" data-col="14">1044</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="0">2874041</td>
+                  <td data-row="3" data-col="1">Chicago</td>
+                  <td data-row="3" data-col="2">09A</td>
+                  <td data-row="3" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="3" data-col="4">2015-01-06 00:49:00</td>
+                  <td data-row="3" data-col="5">093XX S BURNSIDE AVE</td>
+                  <td data-row="3" data-col="6">-87.60748</td>
+                  <td data-row="3" data-col="7">41.72355</td>
+                  <td data-row="3" data-col="8">street</td>
+                  <td data-row="3" data-col="9">street</td>
+                  <td data-row="3" data-col="10">17</td>
+                  <td data-row="3" data-col="11">031</td>
+                  <td data-row="3" data-col="12">490400</td>
+                  <td data-row="3" data-col="13">1</td>
+                  <td data-row="3" data-col="14">1023</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="0">2874296</td>
+                  <td data-row="4" data-col="1">Chicago</td>
+                  <td data-row="4" data-col="2">09A</td>
+                  <td data-row="4" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="4" data-col="4">2015-01-06 15:38:00</td>
+                  <td data-row="4" data-col="5">022XX E 79TH ST</td>
+                  <td data-row="4" data-col="6">-87.57023</td>
+                  <td data-row="4" data-col="7">41.75168</td>
+                  <td data-row="4" data-col="8">street</td>
+                  <td data-row="4" data-col="9">street</td>
+                  <td data-row="4" data-col="10">17</td>
+                  <td data-row="4" data-col="11">031</td>
+                  <td data-row="4" data-col="12">460500</td>
+                  <td data-row="4" data-col="13">1</td>
+                  <td data-row="4" data-col="14">1003</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="0">2874356</td>
+                  <td data-row="5" data-col="1">Chicago</td>
+                  <td data-row="5" data-col="2">09A</td>
+                  <td data-row="5" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="5" data-col="4">2015-01-06 17:53:00</td>
+                  <td data-row="5" data-col="5">022XX E 79TH ST</td>
+                  <td data-row="5" data-col="6">-87.57023</td>
+                  <td data-row="5" data-col="7">41.75168</td>
+                  <td data-row="5" data-col="8">street</td>
+                  <td data-row="5" data-col="9">street</td>
+                  <td data-row="5" data-col="10">17</td>
+                  <td data-row="5" data-col="11">031</td>
+                  <td data-row="5" data-col="12">460500</td>
+                  <td data-row="5" data-col="13">1</td>
+                  <td data-row="5" data-col="14">1003</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="0">2875361</td>
+                  <td data-row="6" data-col="1">Chicago</td>
+                  <td data-row="6" data-col="2">09A</td>
+                  <td data-row="6" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="6" data-col="4">2015-01-08 21:30:00</td>
+                  <td data-row="6" data-col="5">012XX S ALBANY AVE</td>
+                  <td data-row="6" data-col="6">-87.70314</td>
+                  <td data-row="6" data-col="7">41.86556</td>
+                  <td data-row="6" data-col="8">private vehicle</td>
+                  <td data-row="6" data-col="9">vehicle</td>
+                  <td data-row="6" data-col="10">17</td>
+                  <td data-row="6" data-col="11">031</td>
+                  <td data-row="6" data-col="12">843100</td>
+                  <td data-row="6" data-col="13">1</td>
+                  <td data-row="6" data-col="14">1016</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="0">2875743</td>
+                  <td data-row="7" data-col="1">Chicago</td>
+                  <td data-row="7" data-col="2">09A</td>
+                  <td data-row="7" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="7" data-col="4">2015-01-09 16:20:00</td>
+                  <td data-row="7" data-col="5">011XX W MARQUETTE RD</td>
+                  <td data-row="7" data-col="6">-87.65343</td>
+                  <td data-row="7" data-col="7">41.77235</td>
+                  <td data-row="7" data-col="8">residence</td>
+                  <td data-row="7" data-col="9">residence</td>
+                  <td data-row="7" data-col="10">17</td>
+                  <td data-row="7" data-col="11">031</td>
+                  <td data-row="7" data-col="12">681000</td>
+                  <td data-row="7" data-col="13">1</td>
+                  <td data-row="7" data-col="14">1018</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="0">2876002</td>
+                  <td data-row="8" data-col="1">Chicago</td>
+                  <td data-row="8" data-col="2">09A</td>
+                  <td data-row="8" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="8" data-col="4">2015-01-10 00:25:00</td>
+                  <td data-row="8" data-col="5">000XX S KOSTNER AVE</td>
+                  <td data-row="8" data-col="6">-87.73546</td>
+                  <td data-row="8" data-col="7">41.88030</td>
+                  <td data-row="8" data-col="8">street</td>
+                  <td data-row="8" data-col="9">street</td>
+                  <td data-row="8" data-col="10">17</td>
+                  <td data-row="8" data-col="11">031</td>
+                  <td data-row="8" data-col="12">260600</td>
+                  <td data-row="8" data-col="13">1</td>
+                  <td data-row="8" data-col="14">1001</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="0">2878279</td>
+                  <td data-row="9" data-col="1">Chicago</td>
+                  <td data-row="9" data-col="2">09A</td>
+                  <td data-row="9" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="9" data-col="4">2015-01-13 17:40:00</td>
+                  <td data-row="9" data-col="5">042XX S ROCKWELL ST</td>
+                  <td data-row="9" data-col="6">-87.68955</td>
+                  <td data-row="9" data-col="7">41.81650</td>
+                  <td data-row="9" data-col="8">street</td>
+                  <td data-row="9" data-col="9">street</td>
+                  <td data-row="9" data-col="10">17</td>
+                  <td data-row="9" data-col="11">031</td>
+                  <td data-row="9" data-col="12">580600</td>
+                  <td data-row="9" data-col="13">3</td>
+                  <td data-row="9" data-col="14">3000</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="0">2878439</td>
+                  <td data-row="10" data-col="1">Chicago</td>
+                  <td data-row="10" data-col="2">09A</td>
+                  <td data-row="10" data-col="3">murder and nonnegligent manslaughter</td>
+                  <td data-row="10" data-col="4">2015-01-13 22:10:00</td>
+                  <td data-row="10" data-col="5">039XX S CALUMET AVE</td>
+                  <td data-row="10" data-col="6">-87.61854</td>
+                  <td data-row="10" data-col="7">41.82335</td>
+                  <td data-row="10" data-col="8">street</td>
+                  <td data-row="10" data-col="9">street</td>
+                  <td data-row="10" data-col="10">17</td>
+                  <td data-row="10" data-col="11">031</td>
+                  <td data-row="10" data-col="12">835900</td>
+                  <td data-row="10" data-col="13">2</td>
+                  <td data-row="10" data-col="14">2012</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse) <span class="co"># Sine Qua Non package in R</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mosaic) <span class="co"># Our Favourite Bag of Tricks</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula) <span class="co"># Graphing</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr) <span class="co"># Data Inspection and Summary</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(crosstable) <span class="co"># Fast stats for multiple variables in table form</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'crosstable'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:purrr':
+
+    compact</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable) <span class="co"># Elegant Tables for our data</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(visdat) <span class="co"># Mapping missing data</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naniar) <span class="co"># Missing data visualization and munging</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor) <span class="co"># Clean the data</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable) <span class="co"># Printing Tables for our data</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DT) <span class="co"># Interactive Tables for our data</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel) <span class="co"># Repel overlapping text labels in ggplot2</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marquee) <span class="co"># Annotations for ggplot2</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Graph #1 bargraph: count of crimes.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set your preferred theme</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">theme_set</span>(<span class="at">new =</span> <span class="fu">theme_bw</span>())</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Bar graph: Count of crimes by offense type (with thinner bars)</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_bar</span>(<span class="sc">~</span>offense_type, <span class="at">fill =</span> <span class="sc">~</span>offense_type, <span class="at">data =</span> homicides_modified  , <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_labs</span>(</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Count of Crimes by Offense Type"</span>,</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Type of Crime"</span>,</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_refine</span>(<span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_theme</span>(<span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Graph #2 Histograph: crimes over time</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Set preferred theme</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">theme_set</span>(<span class="at">new =</span> <span class="fu">theme_bw</span>())</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Histogram: Crimes over time</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_histogram</span>(<span class="sc">~</span>date_single,</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">data =</span> homicides_modified,</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">bins =</span> <span class="dv">43</span>,            <span class="co"># Adjust this number to control granularity</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="st">"skyblue"</span>,</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_labs</span>(</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Crimes Over Time"</span>,</span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date of Crime"</span>,</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Crimes"</span></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_theme</span>(<span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mosaic) <span class="co"># Our trusted friend</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula) <span class="co"># Formula interface to ggplot2 # Michael Friendly's package, Visualizing Categorical # Categorical Data Sets # More datasets</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(visStatistics) <span class="co"># Comprehensive all-in-one stats viz/test package</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggmosaic) <span class="co"># Tidy Mosaic Plots</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggpubr) <span class="co"># Colours, Themes and new geometries in ggplot</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor) <span class="co"># Data Cleaning and Tidying</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(visdat) <span class="co"># Visualize whole dataframes for missing data</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naniar) <span class="co"># Clean missing data</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DT) <span class="co"># Interactive Tables for our data</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable) <span class="co"># Elegant Tables for our data</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel) <span class="co"># Repelling Text Labels in ggplot</span></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marquee) <span class="co"># Marquee Text in ggplot</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Summaries and crosstable</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(crosstable)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1⃣ Group by city and show total count of crimes</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city_name) <span class="sc">%&gt;%</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_crimes =</span> <span class="fu">n</span>()</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 × 2
+  city_name      total_crimes
+  &lt;chr&gt;                 &lt;int&gt;
+1 Chicago                 499
+2 Detroit                 307
+3 Fort Worth               44
+4 Kansas City             204
+5 Los Angeles             411
+6 Louisville               63
+7 New York                345
+8 Tucson                   30
+9 Virginia Beach           19</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2⃣ Group by location category and offense type</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(location_category, offense_type) <span class="sc">%&gt;%</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_longitude =</span> <span class="fu">mean</span>(longitude, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_latitude =</span> <span class="fu">mean</span>(latitude, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">count =</span> <span class="fu">n</span>()</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`summarise()` has grouped output by 'location_category'. You can override using
+the `.groups` argument.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 14 × 5
+# Groups:   location_category [12]
+   location_category offense_type               avg_longitude avg_latitude count
+   &lt;chr&gt;             &lt;chr&gt;                              &lt;dbl&gt;        &lt;dbl&gt; &lt;int&gt;
+ 1 commercial        murder and nonnegligent m…        -113.          35.4     6
+ 2 healthcare        murder and nonnegligent m…         -86.7         40.1     2
+ 3 hotel             murder and nonnegligent m…         -96.9         35.1     5
+ 4 leisure           murder and nonnegligent m…        -103.          36.6    13
+ 5 open space        murder and nonnegligent m…        -103.          37.1    96
+ 6 other             murder and nonnegligent m…         -96.0         36.0    13
+ 7 residence         murder and nonnegligent m…        -101.          37.4   214
+ 8 residence         negligent manslaughter            -118.          34.0     1
+ 9 retail            murder and nonnegligent m…         -95.6         38.1    10
+10 street            murder and nonnegligent m…        -101.          38.3   595
+11 transportation    murder and nonnegligent m…        -118.          34.1     1
+12 vehicle           murder and nonnegligent m…         -90.2         41.2    60
+13 &lt;NA&gt;              murder and nonnegligent m…         -83.0         40.5   899
+14 &lt;NA&gt;              negligent manslaughter             -86.3         41.5     7</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3⃣ Crosstable: relationship between offense type and location category by city</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">crosstable</span>(offense_type <span class="sc">+</span> location_category <span class="sc">~</span> city_name,</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> homicides_modified) <span class="sc">%&gt;%</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  crosstable<span class="sc">::</span><span class="fu">as_flextable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-8e7ee31e{table-layout:auto;}.cl-8e77de5c{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-8e77de66{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-8e7a9084{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-8e7a908e{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-8e7aa9fc{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(0, 0, 0, 1.00);border-top: 1.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa06{background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(0, 0, 0, 1.00);border-top: 1.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa07{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa10{background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa1a{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa1b{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa1c{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e7aaa24{background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-8e7ee31e"><thead><tr style="overflow-wrap:break-word;"><th rowspan="2" class="cl-8e7aa9fc"><p class="cl-8e7a9084"><span class="cl-8e77de5c">label</span></p></th><th rowspan="2" class="cl-8e7aa9fc"><p class="cl-8e7a9084"><span class="cl-8e77de5c">variable</span></p></th><th colspan="9" class="cl-8e7aaa06"><p class="cl-8e7a9084"><span class="cl-8e77de5c">city_name</span></p></th></tr><tr style="overflow-wrap:break-word;"><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Chicago</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Detroit</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Fort Worth</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Kansas City</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Los Angeles</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Louisville</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">New York</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Tucson</span></p></th><th class="cl-8e7aaa07"><p class="cl-8e7a9084"><span class="cl-8e77de5c">Virginia Beach</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td rowspan="2" class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">offense_type</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">murder and nonnegligent manslaughter</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">499 (26.07%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">302 (15.78%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">44 (2.30%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">202 (10.55%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">410 (21.42%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">63 (3.29%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">345 (18.03%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">30 (1.57%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">19 (0.99%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">negligent manslaughter</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">5 (62.50%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">2 (25.00%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (12.50%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa10"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td rowspan="12" class="cl-8e7aaa1b"><p class="cl-8e7a908e"><span class="cl-8e77de66">location_category</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">commercial</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (16.67%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">5 (83.33%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1c"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">healthcare</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (50.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (50.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">hotel</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">2 (40.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (20.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">2 (40.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">leisure</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">4 (30.77%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">2 (15.38%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">6 (46.15%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (7.69%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">open space</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">37 (38.54%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">8 (8.33%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">47 (48.96%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">4 (4.17%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">other</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">3 (23.08%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">3 (23.08%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">7 (53.85%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">residence</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">85 (39.53%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">23 (10.70%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">86 (40.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">21 (9.77%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">retail</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">5 (50.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">2 (20.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">2 (20.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (10.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">street</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">311 (52.27%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">4 (0.67%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">254 (42.69%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">26 (4.37%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">transportation</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">1 (100.00%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">vehicle</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">55 (91.67%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">5 (8.33%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td><td class="cl-8e7aaa1a"><p class="cl-8e7a908e"><span class="cl-8e77de66">0 (0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">NA</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">0</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">307</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">0</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">204</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">1</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">0</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">345</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">30</span></p></td><td class="cl-8e7aaa24"><p class="cl-8e7a908e"><span class="cl-8e77de66">19</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+<p>Graph #3 places where crimes are geogrpahically concentrated</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_point</span>(latitude <span class="sc">~</span> longitude, <span class="at">color =</span> <span class="st">'orange'</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_labs</span>(</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Where are crimes geographically concentrated?"</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Longitude"</span>,</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Latitude"</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The crime locations are pretty scattered. There is no visible pattern. It is evident from the graph that multiple crimes have occurred at the same coordinates.</p>
+<p>Graph# 4</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make sure you have these libraries loaded</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">month =</span> <span class="fu">month</span>(date_single, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">abbr =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> <span class="fu">year</span>(date_single)</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, month) <span class="sc">%&gt;%</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_col</span>(count <span class="sc">~</span> month <span class="sc">|</span> year, <span class="at">fill =</span> <span class="sc">~</span>month) <span class="sc">%&gt;%</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_labs</span>(</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Number of Homicides per Month"</span>,</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Month"</span>,</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Month"</span></span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This graph suggests that homicides were more frequent in the second half of the year, peaking around August–September, and were lowest in February.</p>
+<p>Graph# 5</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make sure you have these libraries loaded</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggformula)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_bar</span>(<span class="sc">~</span>offense_type <span class="sc">|</span> block_group, <span class="at">fill =</span> <span class="sc">~</span>block_group) <span class="sc">%&gt;%</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_labs</span>(</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"How does offense type vary across block groups?"</span>,</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Offense Type"</span>,</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Block Group"</span></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_theme</span>(<span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In each graph, the count of murder and non-negligent manslaughter is greater than that of negligent manslaughter. Out of all the blocks, block 1 has the greatest number of murders, and block 7 has the least amount of crime. Thus, we can conclude that block 7 is the safest place to live.</p>
+<p>Graph #6</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>homicides_modified <span class="sc">%&gt;%</span> </span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_bar</span>(<span class="sc">~</span>location_category) <span class="sc">%&gt;%</span> </span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gf_theme</span>(<span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))) <span class="sc">%&gt;%</span> </span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_labs</span>(</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Homicides across location type"</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homicides_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This graph tells us that most homicides occur on the street, residential areas and open spaces, similarly healthcare, commercial and hotel see the least. What is surprising is that most homicides occur in public spaces compared to more private controlled areas.</p>
+<p>Brief Summary of our Findings: The homicide data shows varying trends across locations and time. Homicide rates fluctuated throughout the year, peaking in September and dipping in February. Murder and non-negligent manslaughter were the most common offense types, with Block 1 having the highest crime rates and Block 7 the lowest, suggesting it’s the safest.</p>
+<p>Crime locations were dispersed, with street and residential areas being the most frequent. Homicides were more frequent at night compared to daytime.</p>
+<p>The prevalence of public space homicides over private areas was surprising.</p>
+<p>Questions:</p>
+<ol type="1">
+<li>What factors might contribute to the February homicide dip beyond the shorter month?</li>
+<li>Why are open spaces associated with more homicides in Louisville?</li>
+<li>Could Fort Worth’s higher proportion of leisure homicides be connected to certain local, cultural or social dynamics?</li>
+</ol>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

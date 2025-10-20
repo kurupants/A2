@@ -1,0 +1,286 @@
+---
+title: "homicides"
+---
+```{r}
+library(tidyverse)
+library(mosaic) # Our all-in-one package
+library(skimr) # Looking at data
+library(visdat) # Mapping missing data
+library(naniar) # Missing data visualization and munging
+library(janitor) # Clean the data
+library(tinytable) # Printing Tables for our data
+```
+
+```{r}
+data("homicides15_tbl_df", package = "crimedatasets")
+glimpse(homicides15_tbl_df)
+```
+
+
+
+Exploratory data analysis of the homicides dataset
+
+```{r}
+dim(homicides15_tbl_df)
+```
+
+```{r}
+base::names(homicides15_tbl_df)
+```
+
+```{r}
+dplyr::glimpse(homicides15_tbl_df)
+```
+
+```{r}
+homicides_modified <- homicides15_tbl_df %>%
+  janitor::clean_names(case = "snake") # clean names
+
+homicides_modified
+```
+
+checking for missing data
+
+```{r}
+visdat::vis_miss(homicides_modified)
+visdat::vis_dat(homicides_modified, sort_type = TRUE, palette = "cb_safe")
+```
+
+```{r}
+homicides_modified <- homicides15_tbl_df %>%
+  naniar::replace_with_na_all(condition = ~ .x %in% common_na_numbers) %>%
+  replace_with_na_all(condition = ~ .x %in% common_na_strings)
+
+glimpse(homicides_modified)
+```
+
+```{r}
+library(dplyr)
+library(tinytable)
+
+homicides_modified %>%
+  head(10) %>%
+  tinytable::tt(caption = "Homicides Dataset (Clean)") %>%
+  tinytable::theme_html(class = "table table-hover table-striped table-condensed") %>%
+  style_tt(fontsize = 0.8) %>%
+  stats::setNames(c(
+    "Row ID",
+    "City",
+    "Offense Code",
+    "Offense Type",
+    "Date/Time",
+    "Address",
+    "Longitude",
+    "Latitude",
+    "Location Type",
+    "Location Category",
+    "FIPS State",
+    "FIPS County",
+    "Tract",
+    "Block Group",
+    "Block"
+  ))
+
+```
+
+```{r}
+library(tidyverse) # Sine Qua Non package in R
+library(mosaic) # Our Favourite Bag of Tricks
+library(ggformula) # Graphing
+library(skimr) # Data Inspection and Summary
+##
+library(crosstable) # Fast stats for multiple variables in table form
+library(tinytable) # Elegant Tables for our data
+library(visdat) # Mapping missing data
+library(naniar) # Missing data visualization and munging
+library(janitor) # Clean the data
+library(tinytable) # Printing Tables for our data
+library(DT) # Interactive Tables for our data
+library(ggrepel) # Repel overlapping text labels in ggplot2
+library(marquee) # Annotations for ggplot2
+```
+
+Graph #1 bargraph: count of crimes.
+
+```{r}
+library(ggformula)
+library(ggplot2)
+
+# Set your preferred theme
+ggplot2::theme_set(new = theme_bw())
+
+# Bar graph: Count of crimes by offense type (with thinner bars)
+gf_bar(~offense_type, fill = ~offense_type, data = homicides_modified  , width = 0.2) %>%
+  gf_labs(
+    title = "Count of Crimes by Offense Type",
+    x = "Type of Crime",
+    y = "Count"
+  ) %>%
+  gf_refine(scale_fill_brewer(palette = "Set2")) %>%
+  gf_theme(theme(axis.text.x = element_text(angle = 45, hjust = 1)))
+
+```
+
+Graph #2 Histograph: crimes over time
+
+```{r}
+library(ggformula)
+library(ggplot2)
+library(lubridate)
+
+# Set preferred theme
+ggplot2::theme_set(new = theme_bw())
+
+# Histogram: Crimes over time
+gf_histogram(~date_single,
+             data = homicides_modified,
+             bins = 43,            # Adjust this number to control granularity
+             fill = "skyblue",
+             color = "black") %>%
+  gf_labs(
+    title = "Distribution of Crimes Over Time",
+    x = "Date of Crime",
+    y = "Number of Crimes"
+  ) %>%
+  gf_theme(theme(axis.text.x = element_text(angle = 45, hjust = 1)))
+
+
+
+```
+
+```{r}
+library(tidyverse)
+library(mosaic) # Our trusted friend
+library(skimr)
+library(ggformula) # Formula interface to ggplot2 # Michael Friendly's package, Visualizing Categorical # Categorical Data Sets # More datasets
+library(visStatistics) # Comprehensive all-in-one stats viz/test package
+library(ggmosaic) # Tidy Mosaic Plots
+library(ggpubr) # Colours, Themes and new geometries in ggplot
+##
+library(janitor) # Data Cleaning and Tidying
+library(visdat) # Visualize whole dataframes for missing data
+library(naniar) # Clean missing data
+library(DT) # Interactive Tables for our data
+library(tinytable) # Elegant Tables for our data
+library(ggrepel) # Repelling Text Labels in ggplot
+library(marquee) # Marquee Text in ggplot
+
+```
+
+Summaries and crosstable
+
+```{r}
+library(dplyr)
+library(crosstable)
+
+# 1⃣ Group by city and show total count of crimes
+homicides_modified %>%
+  group_by(city_name) %>%
+  summarize(
+    total_crimes = n()
+  )
+
+# 2⃣ Group by location category and offense type
+homicides_modified %>%
+  group_by(location_category, offense_type) %>%
+  summarise(
+    avg_longitude = mean(longitude, na.rm = TRUE),
+    avg_latitude = mean(latitude, na.rm = TRUE),
+    count = n()
+  )
+
+# 3⃣ Crosstable: relationship between offense type and location category by city
+crosstable(offense_type + location_category ~ city_name,
+            data = homicides_modified) %>%
+  crosstable::as_flextable()
+
+```
+
+Graph #3 places where crimes are geogrpahically concentrated
+
+```{r}
+library(ggformula)
+
+homicides_modified %>%
+  gf_point(latitude ~ longitude, color = 'orange', size = 2) %>%
+  gf_labs(
+    title = "Where are crimes geographically concentrated?",
+    x = "Longitude",
+    y = "Latitude"
+  )
+```
+
+The crime locations are pretty scattered. There is no visible pattern. It is evident from the graph that multiple crimes have occurred at the same coordinates.
+
+Graph# 4
+
+```{r}
+# Make sure you have these libraries loaded
+library(dplyr)
+library(lubridate)
+library(ggformula)
+
+homicides_modified %>%
+  mutate(
+    month = month(date_single, label = TRUE, abbr = TRUE),
+    year = year(date_single)
+  ) %>%
+  group_by(year, month) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  gf_col(count ~ month | year, fill = ~month) %>%
+  gf_labs(
+    title = "Number of Homicides per Month",
+    x = "Month",
+    y = "Count",
+    fill = "Month"
+  )
+```
+
+This graph suggests that homicides were more frequent in the second half of the year, peaking around August–September, and were lowest in February.
+
+Graph# 5
+
+```{r}
+# Make sure you have these libraries loaded
+library(dplyr)
+library(ggformula)
+
+homicides_modified %>%
+  gf_bar(~offense_type | block_group, fill = ~block_group) %>%
+  gf_labs(
+    title = "How does offense type vary across block groups?",
+    x = "Offense Type",
+    y = "Count",
+    fill = "Block Group"
+  ) %>%
+  gf_theme(theme(axis.text.x = element_text(angle = 45, hjust = 1)))
+```
+
+In each graph, the count of murder and non-negligent manslaughter is greater than that of negligent manslaughter. Out of all the blocks, block 1 has the greatest number of murders, and block 7 has the least amount of crime. Thus, we can conclude that block 7 is the safest place to live.
+
+Graph #6
+
+```{r}
+homicides_modified %>% 
+  gf_bar(~location_category) %>% 
+  gf_theme(theme(axis.text.x = element_text(angle = 45, hjust = 1))) %>% 
+gf_labs(
+    title = "Distribution of Homicides across location type"
+  )
+
+```
+
+This graph tells us that most homicides occur on the street, residential areas and open spaces, similarly healthcare, commercial and hotel see the least. What is surprising is that most homicides occur in public spaces compared to more private controlled areas.
+
+Brief Summary of our Findings:
+The homicide data shows varying trends across locations and time. Homicide rates fluctuated throughout the year, peaking in September and dipping in February. Murder and non-negligent manslaughter were the most common offense types, with Block 1 having the highest crime rates and Block 7 the lowest, suggesting it’s the safest.
+
+Crime locations were dispersed, with street and residential areas being the most frequent. Homicides were more frequent at night compared to daytime.
+
+The prevalence of public space homicides over private areas was surprising.
+
+Questions:
+
+1. What factors might contribute to the February homicide dip beyond the shorter month?
+2. Why are open spaces associated with more homicides in Louisville?
+3. Could Fort Worth’s higher proportion of leisure homicides be connected to certain local, cultural or social dynamics?

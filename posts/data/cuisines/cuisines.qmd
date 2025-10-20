@@ -1,0 +1,264 @@
+---
+title: "cuisines"
+---
+
+```{r}
+library(tidyverse)
+library(mosaic) # Our all-in-one package
+library(skimr) # Looking at data
+library(visdat) # Mapping missing data
+library(naniar) # Missing data visualization and munging
+library(janitor) # Clean the data
+library(tinytable) # Printing Tables for our data
+```
+
+###Exploratory data analysis of the cuisines dataset.
+
+```{r}
+library(tastyR)
+data("cuisines", package = "tastyR")
+glimpse(cuisines)
+```
+
+```{r}
+data("cuisines", package = "tastyR")
+
+cuisines <- cuisines %>% janitor::clean_names(case = "snake") # Part of the process
+
+cuisines
+```
+
+In this EDA we focus primarily on the cuisines dataset to understand the data and mostly perfrom a statistical analysis.
+
+```{r}
+dim(cuisines)
+```
+
+```{r}
+base::names(cuisines)
+```
+
+```{r}
+cuisines_modified <- cuisines %>%
+  janitor::clean_names(case = "snake") # clean names
+
+cuisines_modified
+```
+
+graph for missing data present in the dataset.
+
+```{r}
+visdat::vis_miss(cuisines_modified)
+visdat::vis_dat(cuisines_modified, sort_type = TRUE, palette = "cb_safe")
+```
+
+removing rows with missing values.
+
+```{r}
+tidyr::drop_na(cuisines_modified)
+```
+
+```{r}
+library(dplyr)
+library(tinytable)
+
+cuisines %>%
+  head(10) %>%  # Show first 10 rows
+  tinytable::tt(caption = "Cuisines Dataset (Clean)") %>%
+  tinytable::theme_html(class = "table table-hover table-striped table-condensed") %>%
+  style_tt(fontsize = 0.8) %>%
+  stats::setNames(c(
+    "Dish Name",
+    "Country",
+    "URL",
+    "Author",
+    "Date Published",
+    "Ingredients",
+    "Calories",
+    "Fat (g)",
+    "Carbs (g)",
+    "Protein (g)",
+    "Average Rating",
+    "Total Ratings",
+    "Reviews",
+    "Prep Time (min)",
+    "Cook Time (min)",
+    "Total Time (min)",
+    "Servings"
+  ))
+
+```
+
+```{r}
+library(tidyverse)
+library(mosaic) # Our all-in-one package
+library(skimr) # Looking at data
+library(ggformula) # Our plotting package
+library(visdat) # Mapping missing data
+library(naniar) # Missing data visualization and munging
+library(janitor) # Clean the data
+library(tinytable) # Printing Tables for our data
+library(DT) # Interactive Tables for our data
+```
+
+Graph #1 Histogram — Distribution of Calories Across All Cuisines.
+
+```{r}
+ggplot(cuisines_modified, aes(x = calories)) +
+  geom_histogram(binwidth = 50, fill = "pink", color = "black") +
+  labs(title = "Distribution of Calories Across All Cuisines",
+       x = "Calories", y = "Count") +
+  theme_minimal()
+
+```
+
+Graph #2 Boxplot — Calories by Country (showcasing only top cuisines)
+
+```{r}
+library(dplyr)
+library(ggplot2)
+
+top_cuisines <- cuisines_modified %>%
+  count(country, sort = TRUE) %>%
+  slice_head(n = 10) %>%       # top 10 cuisines
+  pull(country)
+
+ggplot(
+  cuisines_modified %>% filter(country %in% top_cuisines),
+  aes(x = country, y = calories, fill = country)
+) +
+  geom_boxplot() +
+  coord_flip() +
+  labs(
+    title = "Calories by Top 10 Cuisines",
+    x = "Cuisine",
+    y = "Calories"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+
+Graph #3 Bar graph of number of dishes per cuisine. (by top 10 cuisines)
+
+```{r}
+library(dplyr)
+library(ggplot2)
+
+# Count number of dishes per cuisine
+cuisine_counts <- cuisines_modified %>%
+  count(country, sort = TRUE)
+
+# Plot top 10 cuisines
+cuisine_counts %>%
+  slice_head(n = 10) %>%
+  ggplot(aes(x = reorder(country, n), y = n, fill = country)) +
+  geom_bar(stat = "identity") +
+  coord_flip() +
+  labs(title = "Number of Dishes by Top 10 Cuisines",
+       x = "Cuisine",
+       y = "Number of Dishes") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+
+Summaries and Crosstable.
+
+```{r}
+library(dplyr)
+
+cuisines_modified %>%
+  group_by(country) %>%
+  summarise(
+    average_calories = mean(calories, na.rm = TRUE),
+    count = n()
+  )
+
+```
+
+This will show each cuisine and its average calories along with how many dishes exist per country.
+
+```{r}
+cuisines_modified %>%
+  group_by(country, name) %>%  # change 'course' to another variable if needed
+  summarise(
+    mean_protein = mean(protein, na.rm = TRUE),
+    average_calories = mean(calories, na.rm = TRUE),
+    count = n()
+  )
+
+```
+
+This helps identify which types of dishes from which countries are heaviest in calories or protein.
+
+```{r}
+library(crosstable)
+
+crosstable(
+  calories + protein ~ country + country,   # you can replace 'course' with another categorical column
+  data = cuisines_modified
+) %>%
+  crosstable::as_flextable()
+
+```
+
+This gives you an interactive, professional-looking table that summarizes how calories and protein vary across countries with different dishes.
+
+Graph #4 Histogram- Number of recipes from each country
+
+```{r}
+cuisines_modified %>%
+  gf_bar(
+    ~ reorder(country, country, function(x) length(x)),
+    fill = "cyan4",
+    position = "dodge"
+  ) %>%
+  gf_labs(
+    title = "Number of Recipes From Each Country",
+    x = "Country",
+    y = "Number of Recipes"
+  ) %>%
+  gf_theme(theme(axis.text.x = element_text(angle = 45, hjust = 1)))
+```
+
+Graph #5- Scatter plot
+
+```{r}
+### 2. Does a longer cooking time generally result in higher-calorie recipes?
+
+cuisines_modified %>%
+  gf_point(calories ~ cook_time, data = cuisines_modified, color = "maroon", size = 2) %>%
+  gf_smooth(color = "black") %>%
+  gf_labs(
+    title = "Does a longer cooking time generally result in higher-calorie recipes?",
+    x = "Cooking Time (minutes)",
+    y = "Calories"
+  )
+
+```
+
+Graph #6 Total time Vs Serving
+
+```{r}
+cuisines_modified %>%
+  gf_point(total_time ~ servings) %>%
+  gf_lm() %>%
+  gf_labs(
+    title = "Total time vs Serving",
+    subtitle = "Serving: Does total time taken to cook affect the amount of people served?"
+  )
+
+```
+
+Graph #7 Total time vs Avg rating
+
+```{r}
+cuisines_modified %>%
+  gf_point(total_time ~ servings) %>%
+  gf_lm() %>%
+  gf_labs(
+    title = "Total time vs avg_rating",
+    subtitle = "Serving: Does total time taken to cook affect the average rating?"
+  )
+```
